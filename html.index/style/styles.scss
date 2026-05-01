@@ -1,0 +1,488 @@
+$font-main: "Inter", Arial, Helvetica, sans-serif;
+$white: #ffffff;
+$black: #000000;
+$dark-main: #272323;
+$dark-alt: #1e1e1e;
+$gray-border: #5b5b5b;
+$red-main: #ff0000;
+$red-btn: #ee3742;
+$green-btn: #7ad06d;
+
+@mixin flex-column-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@mixin inter-font($weight: null) {
+    font-family: $font-main;
+
+    @if $weight != null {
+        font-weight: $weight;
+    }
+}
+
+@mixin card-frame {
+    border: 1px solid $black;
+    border-radius: 10px;
+    padding: 10px 30px;
+}
+
+@mixin mark-arrow {
+    i {
+        display: block;
+        width: 30px;
+
+        img {
+            width: 100%;
+        }
+    }
+}
+
+.body {
+    margin: 0;
+
+    .hrd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        background-color: $dark-main;
+
+        .hdr__div--menu {
+            margin: 0 10px;
+
+            .hdr__menu {
+                background: transparent;
+                border: 0;
+                padding: 0;
+                cursor: pointer;
+
+                img {
+                    width: 50px;
+                }
+            }
+        }
+
+        .hdr__logo img {
+            width: 80px;
+        }
+
+        .hdr__icons {
+            margin: 0 10px;
+
+            .hdr__icn--face img {
+                width: 25px;
+                filter: invert(1);
+            }
+
+            .hdr__icn--wtsapp img {
+                width: 25px;
+            }
+        }
+    }
+
+    .main {
+        .mn__desc {
+            background-color: $dark-alt;
+            margin: 0;
+
+            .mn__desc--cont {
+                @include flex-column-center;
+
+                .mn__desc--cont-ttl {
+                    color: $white;
+                    @include inter-font;
+                    font-size: clamp(0.85rem, 5vw, 1.25rem);
+                    text-align: center;
+                    margin: 0;
+                    padding: 15px 0;
+                    width: 60%;
+                }
+
+                .mn__desc--cont-img {
+                    width: 90%;
+
+                    img {
+                        display: block;
+                        height: 125px;
+                        width: 100%;
+                    }
+                }
+
+                .mn__desc--cont-txt {
+                    width: 90%;
+                    border: 2px solid $gray-border;
+                    border-radius: 10px;
+                    margin: 15px 0;
+
+                    p {
+                        @include inter-font;
+                        color: $white;
+                        padding: 10px;
+                        font-size: clamp(0.6rem, 2vw, 1rem);
+                        margin: 0;
+                    }
+
+                    .mn__desc--cont-icn {
+                        @include flex-column-center;
+                        width: 100%;
+
+                        span {
+                            color: $white;
+                            font-size: clamp(0.55rem, 3vw, 0.65rem);
+                        }
+
+                        img {
+                            width: 20px;
+                            filter: invert(1);
+                            margin-bottom: 5px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .mn__ser {
+            @include flex-column-center;
+
+            .mn__ser--subttl {
+                @include inter-font;
+                width: 45%;
+                background-color: $dark-alt;
+                color: $white;
+                text-align: center;
+                border: 3px solid $red-main;
+                border-radius: 10px 10px 0 0;
+                font-size: clamp(0.7rem, 5vw, 1rem);
+                margin: 15px 0 0;
+                padding: 10px 0;
+            }
+
+            .mn__ser--cont {
+                width: 85%;
+                margin-top: -2px;
+                border-top: 3px solid $red-main;
+                border-bottom: 3px solid $red-main;
+                @include flex-column-center;
+                position: relative;
+
+                .mn__ser--list {
+                    @include inter-font(800);
+                    padding-left: 25px;
+                    font-size: 0.85rem;
+
+                    li {
+                        padding: 2px;
+                    }
+                }
+
+                .mn__ser--div {
+                    width: 40%;
+                    display: flex;
+                    justify-content: center;
+                    margin-bottom: 10px;
+                    position: relative;
+
+                    .mn__ser--div-btn {
+                        background-color: $green-btn;
+                        width: 100%;
+                        color: $white;
+                        font-size: 1.25rem;
+                        @include inter-font;
+                        border-radius: 5px;
+                        padding: 5px;
+                        padding-right: 35px;
+                    }
+
+                    .mn__ser--div-icn {
+                        width: 45px;
+                        position: absolute;
+                        right: 5px;
+                        top: -4px;
+                    }
+                }
+
+                .mn__ser--div-arrow {
+                    width: 75px;
+                    position: absolute;
+                    bottom: 10px;
+                    right: 0;
+                }
+            }
+        }
+
+        .mn__check {
+            @include flex-column-center;
+            width: 100%;
+            margin: 0 auto;
+
+            .mn__ck--subttl {
+                font-size: clamp(0.7rem, 5vw, 1rem);
+                @include inter-font(900);
+                text-align: center;
+            }
+
+            .mn__ckCont {
+                width: 100%;
+                margin: 0 auto;
+
+                .mn__ckCont--oilType {
+                    display: flex;
+                    justify-content: space-evenly;
+                    width: 100%;
+
+                    .mn__ckCont--oilType-Sn {
+                        width: 35%;
+                        border: 4px solid $red-main;
+                        border-radius: 10px 10px 0 0;
+                        border-bottom: 0 solid $dark-main;
+                        color: $white;
+                        background-color: $dark-main;
+                        text-align: center;
+                        padding: 7px 0;
+                        margin-bottom: -1px;
+                        @include inter-font(600);
+                        letter-spacing: 1px;
+                    }
+
+                    .mn__ckCont--oilType-Mn {
+                        width: 35%;
+                        border: 4px solid $red-main;
+                        color: $white;
+                        background-color: $dark-alt;
+                        text-align: center;
+                        padding: 7px 0;
+                        border-radius: 10px 10px 0 0;
+                    }
+                }
+
+                p {
+                    border-top: 5px solid $red-main;
+                    background-color: $dark-main;
+                    color: $white;
+                    width: 100%;
+                    margin: 0 auto;
+                    margin-top: -5px;
+                    margin-bottom: -1px;
+                    padding: 25px 20px;
+                    box-sizing: border-box;
+                }
+
+                .mn__ckForm {
+                    background-color: $dark-main;
+                    padding-bottom: 25px;
+                    border-bottom: 4px solid $red-main;
+                    margin-bottom: 20px;
+
+                    .mn__ckForm--fil {
+                        width: 80%;
+                        margin: 0 auto;
+                        border: 2px solid $gray-border;
+                        @include flex-column-center;
+                        border-radius: 10px;
+
+                        .mn__ckForm--ConInp,
+                        .mn__ckForm--ConInpTwo {
+                            width: 95%;
+                            display: flex;
+                            flex-direction: column;
+                            text-align: center;
+                            color: $white;
+
+                            label {
+                                width: 80%;
+                                margin: 15px auto 0;
+                                @include inter-font(600);
+                                font-size: clamp(0.85rem, 2vw, 1rem);
+                            }
+
+                            input {
+                                border-radius: 10px;
+                                margin: 10px 0;
+                                height: 30px;
+                            }
+                        }
+
+                        .mn__ckContInp--submit {
+                            width: 60%;
+                            @include flex-column-center;
+                            margin: 0 auto;
+
+                            input {
+                                height: 45px;
+                                width: 80%;
+                                background-color: $red-btn;
+                                color: $white;
+                                margin-top: 20px;
+                                border-radius: 20px;
+                                @include inter-font(900);
+                                font-size: clamp(0.85rem, 5vw, 1rem);
+                            }
+
+                            img {
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .mn__marks {
+            width: 90%;
+            margin: 0 auto;
+
+            h4 {
+                font-size: clamp(0.7rem, 4vw, 1.25rem);
+                @include inter-font(900);
+                text-align: center;
+            }
+
+            .mn__mrks--cont {
+                display: flex;
+                flex-direction: column;
+                gap: 40px;
+
+                .mn__mrks--cont-div {
+                    @include flex-column-center;
+                    @include card-frame;
+
+                    img {
+                        width: 150px;
+                    }
+
+                    @include mark-arrow;
+                }
+
+                .mn__mrks--cont-divTwo {
+                    @include flex-column-center;
+                    @include card-frame;
+
+                    img {
+                        width: 200px;
+                        margin-top: 20px;
+                    }
+
+                    @include mark-arrow;
+                }
+
+                .mn__mrks--cont-divThree {
+                    @include flex-column-center;
+                    @include card-frame;
+
+                    img {
+                        width: 190px;
+                    }
+
+                    @include mark-arrow;
+                }
+            }
+        }
+
+        .mn__photos {
+            width: 80%;
+            margin: 25px auto 35px;
+
+            .mn__photos--ttl {
+                font-size: clamp(0.7rem, 4vw, 1.25rem);
+                @include inter-font(900);
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .mn__photos--grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 95px 95px 175px;
+                grid-template-areas:
+                    "img-one img-two"
+                    "img-three img-four"
+                    "img-five img-five";
+                gap: 12px;
+            }
+
+            .mn__photos--img {
+                width: 100%;
+                height: 95px;
+                object-fit: cover;
+                display: block;
+            }
+
+            .mn__photos--imgOne { grid-area: img-one; }
+
+            .mn__photos--imgTwo { grid-area: img-two; }
+
+            .mn__photos--imgThree { grid-area: img-three; }
+
+            .mn__photos--imgFour { grid-area: img-four; }
+
+            .mn__photos--imgFive { grid-area: img-five; }
+            .mn__photos--imgFive { height: 175px; }
+        }
+    }
+
+    .ftr {
+        background-color: $dark-alt;
+        border-top: 2px solid $red-main;
+        padding: 28px 24px 32px;
+        @include flex-column-center;
+        gap: 22px;
+
+        .ftr__nav {
+            @include flex-column-center;
+            gap: 14px;
+        }
+
+        .ftr__link {
+            @include inter-font(600);
+            color: $white;
+            text-decoration: none;
+            font-size: clamp(0.65rem, 3vw, 0.85rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .ftr__social {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+
+            a {
+                display: inline-flex;
+                line-height: 0;
+            }
+
+            .ftr__icn--face img {
+                width: 28px;
+                filter: invert(1);
+            }
+
+            .ftr__icn--wtsapp img {
+                width: 28px;
+            }
+        }
+
+        .ftr__txt {
+            @include inter-font;
+            color: rgba($white, 0.82);
+            font-size: clamp(0.65rem, 3vw, 0.8rem);
+            text-align: center;
+            line-height: 1.5;
+            margin: 0;
+            max-width: 340px;
+            padding: 0 8px;
+        }
+
+        .ftr__logo {
+            margin-top: 8px;
+
+            img {
+                display: block;
+                width: clamp(110px, 32vw, 150px);
+                height: auto;
+            }
+        }
+    }
+}
