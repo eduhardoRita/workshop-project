@@ -35,35 +35,104 @@
 }
 .body .main .mn__desc {
   background-color: #1e1e1e;
-  margin: 0;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc {
+    margin-top: 35px;
+  }
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc {
+    background-color: #ffffff;
+  }
 }
 .body .main .mn__desc .mn__desc--cont {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.body .main .mn__desc .mn__desc--cont .mn__desc--cont-ttl {
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont {
+    background-color: #272323;
+    margin: 10px auto 0;
+    width: 90%;
+    height: 450px;
+    display: grid;
+    border-radius: 30px;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 85px auto;
+    grid-template-areas: "mn__desc--ttl mn__desc--ttl" "mn__desc--cont-img mn__desc--cont-txt";
+  }
+  .body .main .mn__desc .mn__desc--cont .mn__desc--ttl {
+    grid-area: mn__desc--ttl;
+  }
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont {
+    grid-area: mn__desc--cont;
+    width: 100%;
+    height: 100%;
+  }
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt {
+    grid-area: mn__desc--cont-txt;
+    width: 100%;
+    display: flex;
+  }
+}
+.body .main .mn__desc .mn__desc--cont .mn__desc--ttl {
   color: #ffffff;
   font-family: "Inter", Arial, Helvetica, sans-serif;
   font-size: clamp(0.85rem, 5vw, 1.25rem);
   text-align: center;
   margin: 0;
   padding: 15px 0;
-  width: 60%;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--ttl {
+    font-size: clamp(1rem, 4vw, 2.5rem);
+    padding-top: 25px;
+  }
 }
 .body .main .mn__desc .mn__desc--cont .mn__desc--cont-img {
   width: 90%;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-img {
+    display: flex;
+    margin: 0 auto;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 19px;
+  }
 }
 .body .main .mn__desc .mn__desc--cont .mn__desc--cont-img img {
   display: block;
   height: 125px;
   width: 100%;
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-img img {
+    height: 100%;
+    border: 2px solid #5b5b5b;
+    border-radius: 10px;
+  }
+}
 .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt {
   width: 90%;
   border: 2px solid #5b5b5b;
   border-radius: 10px;
   margin: 15px 0;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 95%;
+    height: 90%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 0;
+  }
 }
 .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt p {
   font-family: "Inter", Arial, Helvetica, sans-serif;
@@ -72,20 +141,41 @@
   font-size: clamp(0.6rem, 2vw, 1rem);
   margin: 0;
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt p {
+    line-height: clamp(24px, 3vw, 35px);
+  }
+}
 .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt .mn__desc--cont-icn {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt .mn__desc--cont-icn {
+    flex-direction: row;
+    justify-content: end;
+  }
+}
 .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt .mn__desc--cont-icn span {
   color: #ffffff;
   font-size: clamp(0.55rem, 3vw, 0.65rem);
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt .mn__desc--cont-icn span {
+    font-size: clamp(0.75rem, 2vw, 1rem);
+  }
 }
 .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt .mn__desc--cont-icn img {
   width: 20px;
   filter: invert(1);
   margin-bottom: 5px;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__desc .mn__desc--cont .mn__desc--cont-txt .mn__desc--cont-icn img {
+    margin-bottom: 2px;
+  }
 }
 .body .main .mn__ser {
   display: flex;

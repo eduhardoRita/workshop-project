@@ -8,6 +8,10 @@ $red-main: #ff0000;
 $red-btn: #ee3742;
 $green-btn: #7ad06d;
 
+@mixin tablets {
+    @media screen and (min-width: 37.5em) and (max-width: 64em) { @content };
+}
+
 @mixin flex-column-center {
     display: flex;
     flex-direction: column;
@@ -85,28 +89,85 @@ $green-btn: #7ad06d;
     .main {
         .mn__desc {
             background-color: $dark-alt;
-            margin: 0;
+
+            @include tablets {
+                margin-top: 35px;
+            }
+
+            @include tablets {
+                background-color: #ffffff
+            }
 
             .mn__desc--cont {
                 @include flex-column-center;
 
-                .mn__desc--cont-ttl {
+                @include tablets {
+                    background-color: $dark-main;
+                    margin: 10px auto 0;
+                    width: 90%;
+                    height: 450px;
+                    display: grid;
+                    border-radius: 30px;
+                    grid-template-columns: 60% 40%;
+                    grid-template-rows: 85px auto;
+                    grid-template-areas: 
+                        "mn__desc--ttl mn__desc--ttl"
+                        "mn__desc--cont-img mn__desc--cont-txt"
+                    ;
+
+                    .mn__desc--ttl {
+                        grid-area: mn__desc--ttl;
+                    }
+
+                    .mn__desc--cont {
+                        grid-area: mn__desc--cont;
+                        width: 100%;
+                        height: 100%;
+                    }
+
+                    .mn__desc--cont-txt {
+                        grid-area: mn__desc--cont-txt;
+                        width: 100%;
+                        display: flex;
+                    }
+                }
+
+                .mn__desc--ttl {
                     color: $white;
                     @include inter-font;
                     font-size: clamp(0.85rem, 5vw, 1.25rem);
                     text-align: center;
                     margin: 0;
                     padding: 15px 0;
-                    width: 60%;
+
+                    @include tablets {
+                        font-size: clamp(1rem, 4vw, 2.5rem);
+                        padding-top: 25px;
+                    }
                 }
 
                 .mn__desc--cont-img {
                     width: 90%;
 
+                    @include tablets {
+                        display: flex;
+                        margin: 0 auto;
+                        width: 100%;
+                        height: 100%;
+                        box-sizing: border-box;
+                        padding: 19px;
+                    }
+
                     img {
                         display: block;
                         height: 125px;
                         width: 100%;
+
+                        @include tablets {
+                            height: 100%;
+                            border: 2px solid #5b5b5b;
+                            border-radius: 10px;
+                        }
                     }
                 }
 
@@ -116,27 +177,55 @@ $green-btn: #7ad06d;
                     border-radius: 10px;
                     margin: 15px 0;
 
+                    @include tablets {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-around;
+                        width: 95%;
+                        height: 90%;
+                        box-sizing: border-box;
+                        padding: 10px;
+                        margin: 0;
+                    }
+
                     p {
                         @include inter-font;
                         color: $white;
                         padding: 10px;
                         font-size: clamp(0.6rem, 2vw, 1rem);
                         margin: 0;
+
+                        @include tablets {
+                            line-height: clamp(24px, 3vw, 35px)
+                        }
                     }
 
                     .mn__desc--cont-icn {
                         @include flex-column-center;
                         width: 100%;
 
+                        @include tablets {
+                            flex-direction: row;
+                            justify-content: end;
+                        }
+
                         span {
                             color: $white;
                             font-size: clamp(0.55rem, 3vw, 0.65rem);
+
+                            @include tablets {
+                                font-size: clamp(.75rem, 2vw, 1rem);
+                            }
                         }
 
                         img {
                             width: 20px;
                             filter: invert(1);
                             margin-bottom: 5px;
+
+                            @include tablets {
+                                margin-bottom: 2px
+                            }
                         }
                     }
                 }
