@@ -345,6 +345,27 @@
   align-items: center;
   width: 100%;
   margin: 0 auto;
+  width: 90%;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check {
+    margin-top: 40px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    grid-template-areas: "mn__ck--subttl mn__ck--subttl" "mn__ckCont mn__ckCont--icon";
+  }
+  .body .main .mn__check .mn__ck--subttl {
+    grid-area: mn__ck--subttl;
+  }
+  .body .main .mn__check .mn__ckCont {
+    grid-area: mn__ckCont;
+  }
+  .body .main .mn__check .mn__ckCont--icon {
+    grid-area: mn__ckCont--icon;
+    display: flex;
+    align-items: center;
+  }
 }
 .body .main .mn__check .mn__ck--subttl {
   font-size: clamp(0.7rem, 5vw, 1rem);
@@ -352,14 +373,38 @@
   font-weight: 900;
   text-align: center;
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ck--subttl {
+    background-color: #272323;
+    color: #ffffff;
+    margin-bottom: 0;
+    font-size: 1.5rem;
+    padding: 30px 90px;
+    border-radius: 10px 10px 0 0;
+    font-size: clamp(0.75rem, 3vw, 1.5rem);
+    text-shadow: 2px 2px 2px #ff0000;
+  }
+}
 .body .main .mn__check .mn__ckCont {
   width: 100%;
   margin: 0 auto;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
 }
 .body .main .mn__check .mn__ckCont .mn__ckCont--oilType {
   display: flex;
   justify-content: space-evenly;
   width: 100%;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckCont--oilType {
+    background-color: #272323;
+  }
 }
 .body .main .mn__check .mn__ckCont .mn__ckCont--oilType .mn__ckCont--oilType-Sn {
   width: 35%;
@@ -375,6 +420,29 @@
   font-weight: 600;
   letter-spacing: 1px;
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckCont--oilType .mn__ckCont--oilType-Sn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 20px 0;
+    border-radius: 15px;
+    background-color: #ff0000;
+    font-size: clamp(0.5rem, 2vw, 1rem);
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    padding-right: 5px;
+  }
+  .body .main .mn__check .mn__ckCont .mn__ckCont--oilType .mn__ckCont--oilType-Sn::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    background: url("../img/white-drop.png") no-repeat center/contain;
+    display: inline-block;
+  }
+}
 .body .main .mn__check .mn__ckCont .mn__ckCont--oilType .mn__ckCont--oilType-Mn {
   width: 35%;
   border: 4px solid #ff0000;
@@ -383,6 +451,30 @@
   text-align: center;
   padding: 7px 0;
   border-radius: 10px 10px 0 0;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckCont--oilType .mn__ckCont--oilType-Mn {
+    margin: 20px 0;
+    border: 2px solid #ffffff;
+    border-radius: 15px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    letter-spacing: 2px;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: clamp(0.5rem, 2vw, 1rem);
+    padding-right: 5px;
+  }
+  .body .main .mn__check .mn__ckCont .mn__ckCont--oilType .mn__ckCont--oilType-Mn::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    background: url("../img/black-drop.png") no-repeat center/contain;
+    display: inline-block;
+  }
 }
 .body .main .mn__check .mn__ckCont p {
   border-top: 5px solid #ff0000;
@@ -395,11 +487,28 @@
   padding: 25px 20px;
   box-sizing: border-box;
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont p {
+    font-size: clamp(0.75rem, 2vw, 1rem);
+    width: 100%;
+    padding: 5px 45px;
+    border: none;
+  }
+}
 .body .main .mn__check .mn__ckCont .mn__ckForm {
   background-color: #272323;
   padding-bottom: 25px;
   border-bottom: 4px solid #ff0000;
   margin-bottom: 20px;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm {
+    border-radius: 0 0px 0 10px;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding: 20px 10px;
+    height: 100%;
+  }
 }
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil {
   width: 80%;
@@ -410,13 +519,63 @@
   align-items: center;
   border-radius: 10px;
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil {
+    margin-top: 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "mn__ckForm--ConInp mn__ckForm--ConInpTwo" "mn__ckContInp--submit mn__ckContInp--submit";
+  }
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInp {
+    grid-area: mn__ckForm--ConInp;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInpTwo {
+    grid-area: mn__ckForm--ConInpTwo;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckContInp--submit {
+    grid-area: mn__ckContInp--submit;
+  }
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil {
+    margin-top: 0;
+  }
+}
+.body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil legend {
+  display: none;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil legend {
+    display: block;
+    color: #ffffff;
+    text-align: center;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    padding: 0 15px;
+    text-shadow: 2px 2px 2px #ff0000;
+  }
+}
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInp,
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInpTwo {
   width: 95%;
   display: flex;
   flex-direction: column;
-  text-align: center;
+  align-items: center;
   color: #ffffff;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInp,
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInpTwo {
+    height: 120px;
+    justify-content: space-between;
+  }
 }
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInp label,
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInpTwo label {
@@ -425,12 +584,26 @@
   font-family: "Inter", Arial, Helvetica, sans-serif;
   font-weight: 600;
   font-size: clamp(0.85rem, 2vw, 1rem);
+  text-align: center;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInp label,
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInpTwo label {
+    width: 90%;
+    font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+  }
 }
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInp input,
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInpTwo input {
   border-radius: 10px;
   margin: 10px 0;
   height: 30px;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInp input,
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckForm--ConInpTwo input {
+    width: 80%;
+  }
 }
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckContInp--submit {
   width: 60%;
@@ -450,8 +623,50 @@
   font-weight: 900;
   font-size: clamp(0.85rem, 5vw, 1rem);
 }
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckContInp--submit input {
+    margin-top: 10px;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+  }
+}
 .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckContInp--submit img {
   width: 100%;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont .mn__ckForm .mn__ckForm--fil .mn__ckContInp--submit img {
+    display: none;
+  }
+}
+.body .main .mn__check .mn__ckCont--icon {
+  display: none;
+  position: relative;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont--icon {
+    display: flex;
+    width: 100%;
+    background-color: #272323;
+    height: 100%;
+    border-radius: 0 0 10px 0;
+  }
+}
+.body .main .mn__check .mn__ckCont--icon img {
+  width: 100%;
+  filter: none;
+  height: 100%;
+}
+.body .main .mn__check .mn__ckCont--icon p {
+  display: none;
+}
+@media screen and (min-width: 37.5em) and (max-width: 64em) {
+  .body .main .mn__check .mn__ckCont--icon p {
+    display: flex;
+    color: #ffffff;
+    position: absolute;
+    left: 36%;
+    font-size: clamp(1rem, 3vw, 1.75rem);
+    text-shadow: 2px 2px 2px #ff0000;
+  }
 }
 .body .main .mn__marks {
   width: 90%;
