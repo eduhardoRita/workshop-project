@@ -30,6 +30,10 @@ $green-btn: #7ad06d;
     border: 1px solid $black;
     border-radius: 10px;
     padding: 10px 30px;
+
+    @include tablets {
+        border: 1px solid $white;
+    }
 }
 
 @mixin mark-arrow {
@@ -39,6 +43,10 @@ $green-btn: #7ad06d;
 
         img {
             width: 100%;
+
+            @include tablets {
+                filter: invert(19%) sepia(100%) saturate(7471%) hue-rotate(0deg) brightness(95%) contrast(120%);
+            }
         }
     }
 }
@@ -713,10 +721,25 @@ $green-btn: #7ad06d;
             width: 90%;
             margin: 0 auto;
 
+            @include tablets {
+                background-color: #272323;
+                padding: 10px 20px 20px 20px;
+                box-sizing: border-box;
+                margin-top: 35px;
+                border-radius: 20px;
+            }
+
             h4 {
                 font-size: clamp(0.7rem, 4vw, 1.25rem);
                 @include inter-font(900);
                 text-align: center;
+
+                @include tablets {
+                    font-size: clamp(.75rem, 3vw, 1.5rem);
+                    margin: 20px;
+                    color: $white;
+                    text-shadow: 2px 2px 2px $red-main;
+                }
             }
 
             .mn__mrks--cont {
@@ -724,12 +747,36 @@ $green-btn: #7ad06d;
                 flex-direction: column;
                 gap: 40px;
 
+                @include tablets {
+                    flex-direction: row;
+                    flex-wrap: wrap; 
+                    justify-content: space-around;
+                    gap: 50px 10px;
+                }
+
                 .mn__mrks--cont-div {
                     @include flex-column-center;
                     @include card-frame;
 
+                    @include tablets {
+                        flex: 0 0 300px;   
+                        max-width: 180px;
+                        background-color: $dark-main;
+                        justify-content: space-evenly;
+                    }
+
                     img {
                         width: 150px;
+
+                        @include tablets {
+                            filter: invert(1);
+                        }
+                    }
+
+                    p {
+                        @include tablets {
+                            color: $white; 
+                        }
                     }
 
                     @include mark-arrow;
@@ -739,9 +786,22 @@ $green-btn: #7ad06d;
                     @include flex-column-center;
                     @include card-frame;
 
+                    @include tablets {
+                        flex: 0 0 300px;  
+                        max-width: 180px;
+                        background-color: $dark-main;
+                        justify-content: space-evenly;
+                    }
+
                     img {
                         width: 200px;
                         margin-top: 20px;
+                    }
+
+                    p {
+                        @include tablets {
+                            color: $white; 
+                        }
                     }
 
                     @include mark-arrow;
@@ -751,8 +811,21 @@ $green-btn: #7ad06d;
                     @include flex-column-center;
                     @include card-frame;
 
+                    @include tablets {
+                        flex: 0 0 300px;  
+                        max-width: 180px;
+                        background-color: $dark-main;
+                        justify-content: space-evenly;
+                    }
+
                     img {
                         width: 190px;
+                    }
+
+                    p {
+                        @include tablets {
+                            color: $white; 
+                        }
                     }
 
                     @include mark-arrow;
