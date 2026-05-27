@@ -8,6 +8,12 @@ $red-main: #ff0000;
 $red-btn: #ee3742;
 $green-btn: #7ad06d;
 
+
+
+@mixin desktop {
+  @media screen and (min-width: 64em) { @content };
+}
+
 @mixin tablets {
     @media screen and (min-width: 37.5em) and (max-width: 64em) { @content };
 }
@@ -61,8 +67,49 @@ $green-btn: #7ad06d;
         width: 100%;
         background-color: $dark-main;
 
+        @include desktop {
+            position: relative; 
+            height: 75px;
+            height: clamp(60px, 6vw, 75px);
+        }
+
+        .mn__hdr--nav {
+            display: none;
+
+            @include tablets {
+                display: none;
+            }
+
+            @include desktop {
+                display: flex;
+                justify-content: space-between;
+                width: 58%;
+                padding: 0 20px;
+                width: clamp(40%, 53vw, 58%);;
+                padding: 0 20px;
+            }
+
+            a {
+                color: $white;
+                font-size: 1.5rem;
+                text-decoration: none;
+
+                @include desktop {
+                    font-size: clamp(1rem, 2vw, 1.5rem);
+                    
+                    &:hover {
+                        color: $red-main;
+                    }
+                }
+            }
+        }
+
         .hdr__div--menu {
             margin: 0 10px;
+
+            @include desktop {
+                display: none;
+            }
 
             .hdr__menu {
                 background: transparent;
@@ -78,18 +125,47 @@ $green-btn: #7ad06d;
 
         .hdr__logo img {
             width: 80px;
+
+            @include desktop {
+                width: clamp(150px, 13vw, 301px);
+                position: absolute;
+                right: 25%;
+                top: 30px;   
+            }
         }
 
         .hdr__icons {
             margin: 0 10px;
 
+            @include desktop {
+                width: 25%;
+                display: flex;
+                justify-content: space-around;
+            }
+
             .hdr__icn--face img {
                 width: 25px;
                 filter: invert(1);
+
+                @include desktop {
+                    width: 30px;
+
+                    &:hover {
+                        filter: invert(19%) sepia(100%) saturate(7471%) hue-rotate(0deg) brightness(95%) contrast(120%);
+                    }
+                }
             }
 
             .hdr__icn--wtsapp img {
                 width: 25px;
+
+                @include desktop {
+                    width: 30px;
+
+                    &:hover {
+                        filter: invert(19%) sepia(100%) saturate(7471%) hue-rotate(0deg) brightness(95%) contrast(120%);
+                    }
+                }
             }
         }
     }
@@ -100,11 +176,8 @@ $green-btn: #7ad06d;
 
             @include tablets {
                 margin-top: 35px;
-            }
-
-            @include tablets {
                 background-color: #ffffff
-            }
+            }                                    
 
             .mn__desc--cont {
                 @include flex-column-center;
@@ -140,9 +213,36 @@ $green-btn: #7ad06d;
                     }
                 }
 
+                @include desktop {
+                    width: 95%;
+                    margin: 0 auto;
+                    padding: 40px 0 ;
+                    display: grid;
+                    grid-template-columns: 40% 60%;
+                    grid-template-rows: auto auto auto;
+                    grid-template-areas: 
+                        "mn__desc--cont-img mn__desc--ttl"
+                        "mn__desc--cont-img mn__desc--cont-txt"
+                        "mn__desc--cont-img mn__desc--cont-txt"
+                    ;
+
+                    .mn__desc--cont-img {
+                        grid-area: mn__desc--cont-img;
+                        height: 100%;
+                    }
+
+                    .mn__desc--ttl {
+                        grid-area: mn__desc--ttl;
+                    }
+
+                    .mn__desc--cont-txt {
+                        grid-area: mn__desc--cont-txt;
+                    }
+                }
+
                 .mn__desc--ttl {
-                    color: $white;
-                    @include inter-font;
+                    color: #ffffff;
+                    font-family: "Inter", Arial, Helvetica, sans-serif;
                     font-size: clamp(0.85rem, 5vw, 1.25rem);
                     text-align: center;
                     margin: 0;
@@ -151,6 +251,14 @@ $green-btn: #7ad06d;
                     @include tablets {
                         font-size: clamp(1rem, 4vw, 2.5rem);
                         padding-top: 25px;
+                    }
+
+                    @include desktop {
+                        border-bottom: 2px solid #ff0000;
+                        font-size: clamp(2rem, 4dvw, 4rem);
+                        text-shadow: 2px 2px 2px $red-main;
+                        font-weight: 900;
+                        letter-spacing: 2px;
                     }
                 }
 
@@ -176,7 +284,11 @@ $green-btn: #7ad06d;
                             border: 2px solid #5b5b5b;
                             border-radius: 10px;
                         }
-                    }
+
+                        @include desktop {
+                            height: 100%;
+                        }
+                    }    
                 }
 
                 .mn__desc--cont-txt {
@@ -196,15 +308,26 @@ $green-btn: #7ad06d;
                         margin: 0;
                     }
 
+                    @include desktop {
+                        width: 100%;
+                        border: none;        
+                    }
+
                     p {
                         @include inter-font;
                         color: $white;
                         padding: 10px;
-                        font-size: clamp(0.6rem, 2vw, 1rem);
+                        font-size: clamp(0.75rem, 3vw, 1rem);
                         margin: 0;
 
                         @include tablets {
                             line-height: clamp(24px, 3vw, 35px)
+                        }
+
+                        @include desktop {
+                            font-size: clamp(1rem, 1.5vw, 1.25rem);
+                            line-height: 1.6;
+                            margin-bottom: 20px;
                         }
                     }
 
@@ -217,12 +340,37 @@ $green-btn: #7ad06d;
                             justify-content: end;
                         }
 
-                        span {
+                        @include desktop {
+                            flex-direction: row;
+                            justify-content: end;
+                            width: 100%;
+                            border-radius: 10px;
+                        }
+
+                        button {
                             color: $white;
-                            font-size: clamp(0.55rem, 3vw, 0.65rem);
+                            font-size: clamp(0.75rem, 3vw, 1rem);
+                            @include flex-column-center;
+                            background-color: $dark-alt;
+                            border: none;
 
                             @include tablets {
                                 font-size: clamp(.75rem, 2vw, 1rem);
+                            }
+
+                            @include desktop {
+                                flex-direction: row;
+                                font-size: clamp(.75rem, 2dvw, 1.5rem);
+                                font-weight: 600;
+                                padding: 15px 5px;
+
+                                &:hover {
+                                    color: $red-main;
+
+                                    img {
+                                        filter: invert(27%) sepia(100%) saturate(7480%) hue-rotate(-5deg) brightness(95%) contrast(120%);
+                                    }
+                                }
                             }
                         }
 
@@ -233,6 +381,12 @@ $green-btn: #7ad06d;
 
                             @include tablets {
                                 margin-bottom: 2px
+                            }
+
+                            @include desktop {
+                                transform: rotate(-90deg);
+                                width: 30px;
+                                margin-top: 5px;
                             }
                         }
                     }
