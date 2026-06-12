@@ -8,8 +8,6 @@ $red-main: #ff0000;
 $red-btn: #ee3742;
 $green-btn: #7ad06d;
 
-
-
 @mixin desktop {
   @media screen and (min-width: 64em) { @content };
 }
@@ -395,10 +393,30 @@ $green-btn: #7ad06d;
         }
 
         .mn__ser {
+            position: relative;
             @include flex-column-center;
 
             @include tablets {
                 width: 100%;
+            }
+
+            @include desktop {
+                margin: 0 auto;
+                margin-top: 50px;
+                width: 100%;
+                background-color: $dark-alt;
+                
+                &::before {
+                    content: "";
+                    position: absolute;
+                    bottom: 0;
+                    right: 0;
+                    width: 0;
+                    height: 0;
+                    border-left: 240px solid transparent; 
+                    border-bottom: 200px solid $red-main; 
+                    z-index: 1;
+                }
             }
 
             .mn__ser--subttl {
@@ -420,7 +438,36 @@ $green-btn: #7ad06d;
                     z-index: 1;
                     margin-bottom: -3px;
                     background-color: $dark-main;
-                    font-size: clamp(0.85rem, 3vw, 1.75rem);
+                    font-size: clamp(0.85rem, 3vw, 1.75rem);                   
+                }
+
+                @include desktop {
+                    width: 90%;
+                    border: none;
+                    font-size: clamp(1.5rem, 5vw, 4rem);
+                    letter-spacing: 2px;
+                    text-shadow: 2px 2px 2px $red-main;
+                    @include inter-font(900);
+                    position: relative;
+                    color: $white;
+                }
+            }
+
+            .mn__ser--div-arrowDesk {
+                display: none;
+
+                @include desktop {
+                    display: block;
+                    position: absolute;
+                    width: 140px;
+                    right: 5px;
+                    bottom: 35px;
+                    z-index: 2;
+
+                    &:hover {
+                        filter: brightness(0) invert(1); 
+                        cursor: pointer;
+                    }
                 }
             }
 
@@ -431,6 +478,7 @@ $green-btn: #7ad06d;
                 border-bottom: 3px solid $red-main;
                 @include flex-column-center;
                 position: relative;
+                
                 @include tablets {
                     width: 90%;
                     background-color: $dark-main;
@@ -440,6 +488,11 @@ $green-btn: #7ad06d;
                     gap: 1.5rem;
                     border-radius: 10px;
                     border: 5px solid $red-main;
+                }
+
+                @include desktop {
+                    border: none;
+                    width: 95%;
                 }
 
                 .mn__ser--list {
@@ -471,6 +524,16 @@ $green-btn: #7ad06d;
                         }
                     }
 
+                    @include desktop {
+                        display: flex;
+                        flex-wrap: wrap;
+                        list-style: none;   
+                        padding-left: 0;    
+                        margin-top: 30px;          
+                        justify-content: space-around;
+                        gap: 30px 15px;
+                    }
+
                     li {
                         padding: 2px;
 
@@ -480,6 +543,28 @@ $green-btn: #7ad06d;
                             text-indent: -22px;
                             font-size: clamp(.85rem, 2vw, 1rem);
                             padding-left: 10px;
+                       }
+
+                       @include desktop {
+                            width: 300px;
+                            color: $white;
+                            //background-color: $white;
+                            @include inter-font(600);
+                            border-radius: 10px;
+                            box-shadow: 2px 0px 5px $red-main;
+                            display: flex;
+                            height: 100px;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: clamp(1rem, 2vw, 1.5rem);
+                            text-align: center;
+
+                            &:hover {
+                                background-color: $white;
+                                color: $black;
+                                cursor: pointer;
+                                transform: scale(1.1);
+                            }
                        }
                     }
                 }
@@ -500,6 +585,11 @@ $green-btn: #7ad06d;
                         margin-bottom: 20px;
                     }
 
+                    @include desktop {
+                        display: block;
+                        width: 350px;
+                    }
+
                     .mn__ser--div-btn {
                         background-color: $green-btn;
                         width: 100%;
@@ -515,6 +605,25 @@ $green-btn: #7ad06d;
                             letter-spacing: 2px;
                             border-radius: 10px;
                         }
+
+                        @include desktop {
+                            width: 100%;
+                            margin: 30px 0;
+                            height: 100px;
+                            border-radius: 25px;
+                            font-size: 3rem;          
+                            @include inter-font(600);
+
+                            &:hover {
+                                background-color: $white;
+                                color: $green-btn;
+                                cursor: pointer;
+                                
+                                + .mn__ser--div-icn {
+                                    filter: invert(47%) sepia(86%) saturate(356%) hue-rotate(85deg) brightness(92%) contrast(90%);
+                                }
+                            }
+                        }
                     }
 
                     .mn__ser--div-icn {
@@ -525,6 +634,14 @@ $green-btn: #7ad06d;
 
                         @include tablets {
                             margin-top: 4px;
+                        }
+
+                        @include desktop {
+                            width: 100px;
+                            right: 10px;
+                            top: 28px;
+                            pointer-events: none; 
+                            z-index: 2; 
                         }
                     }
                 }
@@ -545,6 +662,10 @@ $green-btn: #7ad06d;
                         padding-right: 20px;
                         padding-bottom: 10px;
                         position: static;
+                    }
+
+                    @include desktop {
+                        display: none;
                     }
                 }
             }
